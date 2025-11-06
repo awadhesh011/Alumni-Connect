@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+// eslint-disable-next-line no-unused-vars
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -10,10 +12,10 @@ const EventsList = () => {
     // Fetch events from backend API
     const fetchEvents = async () => {
       try {
-        const response = await axios.get("http://localhost:8080/api/events");
+        const response = await axios.get("http://localhost:8083/api/events");
         setEvents(response.data); // Update events state with fetched data
         setLoading(false);
-      } catch (err) {
+      } catch (error) {
         setError("Error fetching events. Please try again later.");
         setLoading(false);
       }

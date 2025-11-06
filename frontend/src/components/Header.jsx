@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import React, { useEffect } from "react";
 import BannerImage from "../assets/Banner 1.png"; // Path to your banner image
 import AboutImage from "../assets/About.png";   // Path to your about image

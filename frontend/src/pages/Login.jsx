@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react/no-unescaped-entities */
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { handleError, handleSuccess } from '../utils/utils'; // Import your utility functions
@@ -33,8 +35,8 @@ function Login() {
 
         // Determine the API endpoint based on user type
         const url = userType === 'alumni'
-            ? 'http://localhost:8080/api/alumni/login' // Alumni login endpoint
-            : 'http://localhost:8080/auth/login'; // User login endpoint
+            ? 'http://localhost:8083/api/alumni/login' // Alumni login endpoint
+            : 'http://localhost:8083/auth/login'; // Student login endpoint
 
         try {
             const response = await fetch(url, {
@@ -44,21 +46,23 @@ function Login() {
                 },
                 body: JSON.stringify(loginInfo),
             });
+
             const result = await response.json();
             const { success, message, token, fullname, profilePhoto, _id } = result;
 
             if (success) {
                 handleSuccess(message);
 
-                // Store the token and user information
+                // ✅ Store user data in localStorage
                 localStorage.setItem('token', token);
                 localStorage.setItem('profilePhoto', profilePhoto);
                 localStorage.setItem('loggedInUser', fullname);
-                localStorage.setItem('userId', _id); // Store userId properly
+                localStorage.setItem('userId', _id);
+                localStorage.setItem('userRole', userType); // ✅ Store the user role
 
                 setTimeout(() => {
                     navigate('/dashboard');
-                }, 1000);
+                }, 1000); // Reduced timeout to improve user experience
             } else {
                 handleError(message || 'Login failed');
             }
@@ -86,6 +90,7 @@ function Login() {
                                 value="student"
                                 checked={userType === 'student'}
                                 onChange={handleUserTypeChange}
+                                className="mr-1"
                             />
                             Student
                         </label>
@@ -95,6 +100,7 @@ function Login() {
                                 value="alumni"
                                 checked={userType === 'alumni'}
                                 onChange={handleUserTypeChange}
+                                className="mr-1"
                             />
                             Alumni
                         </label>
@@ -129,22 +135,13 @@ function Login() {
                             </button>
                         </div>
                     </form>
+
                     <br />
                     <p className="text-gray-700 text-center">
                         Don't have an account?{' '}
                         <Link to="/roleselection" className="text-blue-500 hover:underline">
                             Register Here
                         </Link>
-                    </p>
-                    <br />
-                    <p className="text-gray-700 text-center">
-                        Admin?{' '}
-                        <span
-                            onClick={handleAdminRedirect}
-                            className="text-blue-500 cursor-pointer hover:underline"
-                        >
-                            Go to Admin Panel
-                        </span>
                     </p>
                 </div>
                 <ToastContainer />

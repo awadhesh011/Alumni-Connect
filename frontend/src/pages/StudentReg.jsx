@@ -1,12 +1,11 @@
+// eslint-disable-next-line no-unused-vars
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { handleError, handleSuccess } from '../utils/utils';
 import { ToastContainer } from 'react-toastify';
 import axios from 'axios';
 
 function StudentReg() {
-
   const [fullName, setFullName] = useState('');
   const [graduationYear, setGraduationYear] = useState('');
   const [collegeEmail, setCollegeEmail] = useState('');
@@ -19,21 +18,23 @@ function StudentReg() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [profilePhoto, setProfilePhoto] = useState(null);
 
-  // API: 
   const navigate = useNavigate();
-  
+
   const submitForm = async (e) => {
     e.preventDefault();
 
-    if(!fullName || !graduationYear || !collegeEmail || !course || !usn || !fieldOfStudy || !linkedin || !github || !password || !confirmPassword || !profilePhoto) {
+    // Validate the form
+    if (!fullName || !graduationYear || !collegeEmail || !course || !usn || !fieldOfStudy || !linkedin || !github || !password || !confirmPassword || !profilePhoto) {
       handleError('Please fill all the fields');
       return;
     }
-    if(password !== confirmPassword) {
+
+    if (password !== confirmPassword) {
       handleError('Passwords do not match');
       return;
     }
 
+    // Prepare form data for the request
     const formData = new FormData();
     formData.append('fullName', fullName);
     formData.append('graduationYear', graduationYear);
@@ -48,14 +49,19 @@ function StudentReg() {
     formData.append('image', profilePhoto);
 
     try {
-      const response = await axios.post('http://localhost:8080/auth/signup', formData, {
+      const response = await axios.post('http://localhost:8083/auth/signup', formData, {
         headers: {
           'Content-Type': 'multipart/form-data', // Set the content type for file upload
         },
       });
-  
+
       if (response.data.success) {
         handleSuccess(response.data.message);
+
+        // Save the userId to localStorage
+        localStorage.setItem('userId', response.data._id); // Assuming _id is the userId
+
+        // Redirect to login page after 1 second
         setTimeout(() => navigate('/login'), 1000);
       } else {
         handleError(response.data.message);
@@ -64,7 +70,6 @@ function StudentReg() {
       handleError(error.response?.data?.message || error.message);
     }
   };
-
 
   const years = Array.from({ length: 5 }, (_, i) => 2024 + i);
 
@@ -80,21 +85,20 @@ function StudentReg() {
               id="fullName"
               name="fullName"
               value={fullName}
-              onChange={(e)=> setFullName(e.target.value)}
+              onChange={(e) => setFullName(e.target.value)}
               placeholder="Enter your full name"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="graduationYear" className="text-gray-600 mb-2">Graduation Year</label>
             <select
               id="graduationYear"
               name="graduationYear"
               value={graduationYear}
-              onChange={(e)=> setGraduationYear(e.target.value)}
+              onChange={(e) => setGraduationYear(e.target.value)}
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             >
               <option value="">Select your graduation year</option>
               {years.map((year) => (
@@ -104,6 +108,7 @@ function StudentReg() {
               ))}
             </select>
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="collegeEmail" className="text-gray-600 mb-2">College Email Address</label>
             <input
@@ -111,12 +116,12 @@ function StudentReg() {
               id="collegeEmail"
               name="collegeEmail"
               value={collegeEmail}
-              onChange={(e)=> setCollegeEmail(e.target.value)}
+              onChange={(e) => setCollegeEmail(e.target.value)}
               placeholder="Enter your college email"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="course" className="text-gray-600 mb-2">Course</label>
             <input
@@ -124,25 +129,25 @@ function StudentReg() {
               id="course"
               name="course"
               value={course}
-              onChange={(e)=> setCourse(e.target.value)}
+              onChange={(e) => setCourse(e.target.value)}
               placeholder="Enter your course"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
-            <label htmlFor="usn" className="text-gray-600 mb-2">USN</label>
+            <label htmlFor="usn" className="text-gray-600 mb-2">Regestration Number</label>
             <input
               type="text"
               id="usn"
               name="usn"
               value={usn}
-              onChange={(e)=> setUsn(e.target.value)}
-              placeholder="Enter your USN"
+              onChange={(e) => setUsn(e.target.value)}
+              placeholder="Enter your Regestration Number"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="fieldOfStudy" className="text-gray-600 mb-2">Field of Study</label>
             <input
@@ -150,12 +155,12 @@ function StudentReg() {
               id="fieldOfStudy"
               name="fieldOfStudy"
               value={fieldOfStudy}
-              onChange={(e)=> setFieldOfStudy(e.target.value)}
+              onChange={(e) => setFieldOfStudy(e.target.value)}
               placeholder="Enter your field of study"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="linkedin" className="text-gray-600 mb-2">LinkedIn</label>
             <input
@@ -163,11 +168,12 @@ function StudentReg() {
               id="linkedin"
               name="linkedin"
               value={linkedin}
-              onChange={(e)=> setLinkedin(e.target.value)}
+              onChange={(e) => setLinkedin(e.target.value)}
               placeholder="Enter your LinkedIn profile URL"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="github" className="text-gray-600 mb-2">GitHub</label>
             <input
@@ -175,11 +181,12 @@ function StudentReg() {
               id="github"
               name="github"
               value={github}
-              onChange={(e)=> setGithub(e.target.value)}
+              onChange={(e) => setGithub(e.target.value)}
               placeholder="Enter your GitHub profile URL"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="password" className="text-gray-600 mb-2">Password</label>
             <input
@@ -187,12 +194,12 @@ function StudentReg() {
               id="password"
               name="password"
               value={password}
-              onChange={(e)=> setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="confirmPassword" className="text-gray-600 mb-2">Confirm Password</label>
             <input
@@ -200,32 +207,34 @@ function StudentReg() {
               id="confirmPassword"
               name="confirmPassword"
               value={confirmPassword}
-              onChange={(e)=> setConfirmPassword(e.target.value)}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Confirm your password"
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
-
             />
           </div>
+
           <div className="flex flex-col">
             <label htmlFor="profilePhoto" className="text-gray-600 mb-2">Profile Photo</label>
             <input
               type="file"
               id="profilePhoto"
               name="image"
-              onChange={(e)=> setProfilePhoto(e.target.files[0])}
+              onChange={(e) => setProfilePhoto(e.target.files[0])}
               className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
+
           <div className="col-span-1 md:col-span-2 flex justify-center">
             <button type="submit" className="bg-primary font-outfit text-white px-10 py-3 rounded-full font-light hover:bg-orange-600 transition">
               Create Account
             </button>
           </div>
         </form>
+
         <div className="text-center mt-4">
-          {/* <button onClick={()=>navigate('/roleselection')} className='bg-primary font-outfit text-white px-10 py-3 rounded-full font-light hidden md:block hover:bg-orange-600 transition'>Create Account</button> */}
           <p className="text-gray-700">Have an Account? <Link to="/login" className="text-blue-500 hover:underline">Login</Link></p>
         </div>
+
         <ToastContainer />
       </div>
     </>

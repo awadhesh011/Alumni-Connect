@@ -1,6 +1,6 @@
 import { io } from "socket.io-client";
 
-const socket = io("http://localhost:8080"); // Update with your backend URL
+const socket = io("http://localhost:8083"); // Update with your backend URL
 
 // Notify server of the logged-in user
 const userId = localStorage.getItem("userId"); // Example: User ID stored in localStorage

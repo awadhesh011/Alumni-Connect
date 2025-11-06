@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -48,7 +49,7 @@ function AlumniReg() {
     }
 
     try {
-      const response = await axios.post('http://localhost:8080/api/alumni/signup', formData, {
+      const response = await axios.post('http://localhost:8083/api/alumni/signup', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
@@ -170,6 +171,7 @@ function AlumniReg() {
             type="url"
             id="degreeCertificate"
             name="degreeCertificate"
+            placeholder="Enter your Degree Certificate URL"
             onChange={(e) => setDegreeCertificate(e.target.value)}
             className="border rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
           />

@@ -1,7 +1,9 @@
+// eslint-disable-next-line no-unused-vars
 import React, { useState } from "react";
 import axios from "axios";
 import { handleSuccess, handleError } from "../utils/utils"; // Import toast messages
 
+// eslint-disable-next-line react/prop-types
 const ScheduleEvent = ({ onCancel }) => {
   const [eventDescription, setEventDescription] = useState("");
   const [eventLink, setEventLink] = useState("");
@@ -35,7 +37,7 @@ const ScheduleEvent = ({ onCancel }) => {
 
     try {
       // POST request to create a new event
-      const response = await axios.post("http://localhost:8080/api/events", eventData);
+      const response = await axios.post("http://localhost:8083/api/events", eventData);
 
       // Show success message and reset form if request is successful
       handleSuccess("Event Scheduled Successfully");

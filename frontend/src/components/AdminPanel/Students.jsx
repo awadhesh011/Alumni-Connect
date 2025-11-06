@@ -1,10 +1,15 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 
 function Students() {
     const dummyStudents = [
-        { id: 1, name: 'John Doe', email: 'john@pesu.edu', graduationYear: 2024 },
-        { id: 2, name: 'Jane Smith', email: 'jane@pesu.edu', graduationYear: 2023 },
-        { id: 3, name: 'Alice Johnson', email: 'alice@pesu.edu', graduationYear: 2022 },
+        { id: 1, name: 'RAJAN', email: '22cse211.rajankumarrana@giet.edu', graduationYear: 2026 },
+        { id: 2, name: 'Debesh', email: '22cse085.debeshkumarbehera@giet.edu', graduationYear: 2026 },
+        { id: 3, name: 'Anisha', email: '22cse137.rajankumarrana@giet.edu', graduationYear: 2026 },
+        { id: 3, name: 'Anisha Minz', email: '22cse137.anishaminz@giet.edu', graduationYear: 2026 },
+        { id: 3, name: 'Kumar yash', email: '21cse226.kumaryash@giet.edu', graduationYear: 2025 },
+        { id: 4, name: 'Awadhesh Kumar Mahto', email: '21cse529.awadheshkumarmahto@giet.edu', graduationYear: 2025 },
+
     ];
 
     return (

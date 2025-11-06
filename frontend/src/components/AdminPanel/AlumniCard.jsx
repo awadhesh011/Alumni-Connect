@@ -1,4 +1,6 @@
+// eslint-disable-next-line no-unused-vars
 import React from 'react';
+import PropTypes from 'prop-types';
 
 function AlumniCard({ alumni, onVerify }) {
     return (
@@ -29,5 +31,16 @@ function AlumniCard({ alumni, onVerify }) {
         </div>
     );
 }
+AlumniCard.propTypes = {
+    alumni: PropTypes.shape({
+        name: PropTypes.string.isRequired,
+        email: PropTypes.string.isRequired,
+        degreeCertificateUrl: PropTypes.string.isRequired,
+        verified: PropTypes.bool.isRequired,
+        id: PropTypes.string.isRequired,
+    }).isRequired,
+    onVerify: PropTypes.func.isRequired,
+};
 
 export default AlumniCard;
+// export default AlumniCard;

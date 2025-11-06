@@ -25,25 +25,28 @@ const initSocket = (server) => {
         userSocketMap.set(userId, socket.id);
         console.log(`User ${userId} associated with socket ${socket.id}`);
       } else {
-        console.log('User ID is required for registration.');
+        console.error('UserId is not available! Socket connection will not be established.');
       }
     });
 
     // Handle message sending
     socket.on('sendMessage', (messageData) => {
-      const { receiverId, senderId, message } = messageData;
-      console.log(`Message from ${senderId} to ${receiverId}: ${message}`);
+      try {
+        const { receiverId, senderId, message } = messageData;
+        if (!receiverId || !senderId || !message) {
+          throw new Error('Incomplete message data');
+        }
 
-      // Ensure receiverId exists in the map
-      const receiverSocketId = getReceiverSocketId(receiverId);
-      if (receiverSocketId) {
-        io.to(receiverSocketId).emit('receiveMessage', {
-          senderId,
-          message,
-        });
-        console.log(`Message sent to ${receiverId} via socket ${receiverSocketId}`);
-      } else {
-        console.log(`Receiver ${receiverId} is not connected.`);
+        // Ensure receiverId exists in the map
+        const receiverSocketId = getReceiverSocketId(receiverId);
+        if (receiverSocketId) {
+          io.to(receiverSocketId).emit('receiveMessage', { senderId, message });
+          console.log(`Message sent to ${receiverId} via socket ${receiverSocketId}`);
+        } else {
+          console.log(`Receiver ${receiverId} is not connected.`);
+        }
+      } catch (error) {
+        console.error('Error handling sendMessage event:', error.message);
       }
     });
 

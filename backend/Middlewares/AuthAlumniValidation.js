@@ -13,11 +13,11 @@ const signupAlumniValidation = (req, res, next) => {
       'number.max': 'Graduation year must be a valid future year',
     }),
     collegeEmail: Joi.string()
-      .pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      .pattern(/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i)
       .required()
       .messages({
         'string.empty': 'College Email is required',
-        'string.pattern.base': 'Please provide a valid email address',
+        'string.pattern.base': 'Please provide a valid GIET email address (e.g., 21cse123.username@giet.edu)',
       }),
     password: Joi.string().min(6).required().messages({
       'string.empty': 'Password is required',
@@ -46,7 +46,7 @@ const signupAlumniValidation = (req, res, next) => {
       details: error.details.map((detail) => detail.message),
     });
   }
-  
+
   next(); // Proceed to the next middleware if validation passed
 };
 
@@ -54,11 +54,11 @@ const signupAlumniValidation = (req, res, next) => {
 const loginAlumniValidation = (req, res, next) => {
   const schema = Joi.object({
     collegeEmail: Joi.string()
-      .pattern(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)
+      .pattern(/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i)
       .required()
       .messages({
         'string.empty': 'College Email is required',
-        'string.pattern.base': 'Please provide a valid email address',
+        'string.pattern.base': 'Please provide a valid GIET email address (e.g., 22cse211.username@giet.edu)',
       }),
     password: Joi.string().min(6).required().messages({
       'string.empty': 'Password is required',

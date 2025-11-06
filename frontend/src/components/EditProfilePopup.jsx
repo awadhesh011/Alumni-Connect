@@ -1,5 +1,8 @@
+/* eslint-disable no-unused-vars */
+// eslint-disable-next-line no-unused-vars
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import PropTypes from "prop-types";
 import { handleError, handleSuccess } from "../utils/utils";
 
 const EditProfilePopup = ({ onClose }) => {
@@ -19,7 +22,7 @@ const EditProfilePopup = ({ onClose }) => {
   useEffect(() => {
     const fetchUserProfile = async () => {
       try {
-        const response = await axios.get(`http://localhost:8080/api/user/${userId}`);
+        const response = await axios.get(`http://localhost:8083/api/user/${userId}`);
         setFormData({
           fullName: response.data.fullName || "",
           graduationYear: response.data.graduationYear || "",
@@ -48,7 +51,7 @@ const EditProfilePopup = ({ onClose }) => {
   const handleSave = async () => {
     try {
       // Make the PUT request to update the user profile
-      await axios.put(`http://localhost:8080/api/user/${userId}`, formData);
+      await axios.put(`http://localhost:8083/api/user/${userId}`, formData);
       setError(null);
   
       // Save only the updated fullName (as a string) in localStorage
@@ -153,5 +156,9 @@ const EditProfilePopup = ({ onClose }) => {
     </div>
   );
 };
+EditProfilePopup.propTypes = {
+  onClose: PropTypes.func.isRequired,
+};
 
 export default EditProfilePopup;
+

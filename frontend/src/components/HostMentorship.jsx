@@ -1,6 +1,7 @@
 // src/components/HostMentorship.jsx
-import React, { useState } from 'react';
+import { useState } from 'react';
 
+// eslint-disable-next-line react/prop-types
 const HostMentorshipForm = ({ onCancel }) => {
   const [mentorshipDetails, setMentorshipDetails] = useState({
     title: '',

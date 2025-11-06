@@ -16,7 +16,7 @@ const userSchema = new Schema({
         type: String,
         required: true,
         unique: true,
-        match: [/^[a-zA-Z0-9]+@pesu\.pes\.edu$/, 'Please provide a valid PESU college email address'],
+        match: [/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i, 'Please provide a valid college email address'],
         trim: true
       },
       

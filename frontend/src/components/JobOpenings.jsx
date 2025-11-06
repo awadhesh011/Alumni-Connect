@@ -1,6 +1,8 @@
 // src/components/JobOpenings.jsx
+// eslint-disable-next-line no-unused-vars
 import React, { useState } from 'react';
 
+// eslint-disable-next-line react/prop-types
 const JobOpeningsForm = ({ onCancel }) => {
   const [jobDetails, setJobDetails] = useState({
     title: '',

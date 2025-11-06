@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-unused-vars
 import React from 'react';
 import { assets } from '../assets/assets';
 
@@ -32,8 +33,8 @@ const Footer = () => {
                 <div>
                     <p className='text-xl font-medium mb-5  text-secondary'>GET IN TOUCH</p>
                     <ul className='flex flex-col gap-2 text-gray-600' >
-                        <li>+91 7975962858</li>
-                        <li>codexx@gmail.com</li>
+                        <li>+91 7667599756</li>
+                        <li>Alumuniconnect@gmail.com</li>
                     </ul>
                 </div>
                 

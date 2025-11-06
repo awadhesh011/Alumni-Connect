@@ -17,7 +17,7 @@ const alumniSchema = new Schema({
         type: String,
         required: true,
         unique: true,
-        match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please provide a valid email address'],
+        match: [/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i, 'Please provide a valid email address'],
         trim: true,
     },
     password: {
@@ -32,8 +32,8 @@ const alumniSchema = new Schema({
     },
     degreeCertificate: {
         type: String,
-        required:true,
-         // Stores the file path or URL of the uploaded certificate
+        required: true,
+        // Stores the file path or URL of the uploaded certificate
     },
     profilePhoto: {
         type: String, // Stores the file path or URL of the uploaded profile photo

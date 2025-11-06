@@ -13,11 +13,11 @@ const signupValidation = (req, res, next) => {
       'number.max': 'Graduation year must be a valid future year',
     }),
     collegeEmail: Joi.string()
-      .pattern(/^[a-zA-Z0-9]+@pesu\.pes\.edu$/)
+      .pattern(/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i)
       .required()
       .messages({
         'string.empty': 'College Email is required',
-        'string.pattern.base': 'Please provide a valid PESU college email address',
+        'string.pattern.base': 'Please provide a valid GIETU email address',
       }),
     course: Joi.string().min(2).required().messages({
       'string.empty': 'Course is required',
@@ -65,11 +65,11 @@ next();
 const loginValidation = (req, res, next) => {
     const schema = Joi.object({
       collegeEmail: Joi.string()
-        .pattern(/^[a-zA-Z0-9]+@pesu\.pes\.edu$/)
+        .pattern(/^[0-9]{2}[a-z]{3}[0-9]{3}\.[a-z0-9]+@giet\.edu$/i)
         .required()
         .messages({
           'string.empty': 'College Email is required',
-          'string.pattern.base': 'Please provide a valid PESU college email address',
+          'string.pattern.base': 'Please provide a valid GIETU email address',
         }),
       password: Joi.string().min(6).required().messages({
         'string.empty': 'Password is required',
